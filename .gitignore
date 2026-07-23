@@ -1,0 +1,30 @@
+# ---- colcon build artifacts ----
+build/
+install/
+log/
+
+# ---- Python inference venv (torch/transformers, ~5GB, machine-specific) ----
+seg_venv/
+
+# ---- Python caches ----
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# ---- generated / heavy data ----
+*.bag
+*.db3
+*.db3-shm
+*.db3-wal
+*.ply
+rosbags/*
+mesh_results/*
+!**/rosbags/.gitignore
+!**/mesh_results/.gitignore
+
+# ---- editor / OS ----
+.vscode/
+.idea/
+*.swp
+.DS_Store

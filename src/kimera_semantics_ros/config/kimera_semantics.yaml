@@ -1,0 +1,46 @@
+# Kimera-Semantics (ROS 2) parameters.
+# These are read on demand by the voxblox TsdfServer and the kimera semantic
+# integrator getters (declare-then-read), so all live under the node name.
+kimera_semantics:
+  ros__parameters:
+    # ---- TSDF / voxel resolution ----
+    tsdf_voxel_size: 0.05          # meters
+    tsdf_voxels_per_side: 16
+
+    # ---- Integrator (voxblox + semantic) ----
+    method: "fast"                 # semantic integrator: "fast" or "merged"
+    max_ray_length_m: 5.0
+    min_ray_length_m: 0.1
+    voxel_carving_enabled: true
+    use_const_weight: false
+    use_weight_dropoff: true
+    allow_clear: true
+    max_weight: 10000.0
+
+    # ---- Frames / TF ----
+    # world_frame MUST be a fixed frame your robot publishes over /tf
+    # (e.g. "odom" or "map"). The sensor pose is looked up from the incoming
+    # pointcloud's header frame_id to this world_frame.
+    world_frame: "odom"
+    use_tf_transforms: true
+    # Wait up to this long for the TF (world_frame -> cloud frame) per cloud.
+    timestamp_tolerance_sec: 0.1
+    # sensor_frame: ""             # leave empty to use the pointcloud frame_id
+
+    # ---- Meshing / publishing ----
+    update_mesh_every_n_sec: 1.0
+    publish_map_every_n_sec: 0.0
+    publish_pointclouds: false
+    publish_slices: false
+    slice_level: 0.5
+    mesh_filename: ""
+    verbose: true
+
+    # ---- Semantics ----
+    # color mode: "color" (use point RGB), "semantic", or "semantic_probability"
+    semantic_color_mode: "color"
+    semantic_measurement_probability: 0.9
+    # dynamic_semantic_labels: [11, 20]   # optional; omit for none (empty list
+    # breaks ROS 2 auto-declaration since the type cannot be inferred).
+    # semantic_label_2_color_csv_filepath is set by the launch file to the
+    # installed cfg CSV; override there or here with an absolute path.

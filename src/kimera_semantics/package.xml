@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>kimera_semantics</name>
+  <version>1.0.0</version>
+  <description>Kimera Semantics (ROS 2 port)</description>
+
+  <author email="arosinol@mit.edu">Antoni Rosinol</author>
+  <maintainer email="igorvr10@gmail.com">Igor</maintainer>
+
+  <license>BSD</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>eigen</depend>
+  <depend>eigen_checks</depend>
+  <depend>libgoogle-glog-dev</depend>
+  <depend>minkindr</depend>
+
+  <depend>voxblox</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

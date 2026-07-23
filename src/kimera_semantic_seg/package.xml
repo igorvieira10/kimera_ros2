@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>kimera_semantic_seg</name>
+  <version>0.1.0</version>
+  <description>Dense 2D semantic segmentation (SegFormer/ADE20K) -> semantic
+  PointCloud2 for Kimera-Semantics (ROS 2).</description>
+  <maintainer email="igorvr10@gmail.com">Igor</maintainer>
+  <license>BSD</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>message_filters</exec_depend>
+  <!-- torch / transformers / pillow are provided by the workspace venv
+       (seg_venv), NOT by rosdep. -->
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
